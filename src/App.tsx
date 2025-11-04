@@ -26,12 +26,90 @@ const App = () => {
             transition={{ duration: 0.8 }}
             className="text-center"
           >
-            <h1 className="text-5xl md:text-7xl font-bold mb-6">
-              Creative <span className="text-neon">3D</span> Developer
-            </h1>
-            <p className="text-xl text-gray-300 mb-8">
-              Crafting immersive digital experiences with React Three Fiber
-            </p>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              <motion.h1 
+                className="text-6xl md:text-8xl font-bold mb-6 relative"
+                initial={{ scale: 0.5, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ delay: 0.2, duration: 1, type: "spring" }}
+              >
+                <motion.span
+                  className="inline-block"
+                  whileHover={{ scale: 1.1, color: "#6366F1" }}
+                  transition={{ type: "spring", stiffness: 200 }}
+                >
+                  Prince
+                </motion.span>
+                {" "}
+                <motion.span
+                  className="inline-block bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent"
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ type: "spring", stiffness: 200 }}
+                >
+                  Choubey
+                </motion.span>
+              </motion.h1>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.5 }}
+                className="relative"
+              >
+                <motion.p 
+                  className="text-2xl text-transparent bg-gradient-to-r from-tertiary via-quaternary to-accent bg-clip-text font-medium mb-6"
+                  animate={{ 
+                    backgroundPosition: ["0%", "100%"],
+                    transition: { duration: 5, repeat: Infinity, repeatType: "reverse" }
+                  }}
+                >
+                  Data Engineer | PySpark | Azure Synapse | Databricks | Snowflake
+                </motion.p>
+              </motion.div>
+
+              <motion.div 
+                className="flex flex-wrap justify-center gap-6 mb-8"
+                variants={{
+                  hidden: { opacity: 0 },
+                  show: {
+                    opacity: 1,
+                    transition: {
+                      staggerChildren: 0.1
+                    }
+                  }
+                }}
+                initial="hidden"
+                animate="show"
+              >
+                {[
+                  { href: "mailto:princechoubey01@outlook.com", text: "Email", icon: "📧" },
+                  { href: "tel:+916263177977", text: "Phone", icon: "📱" },
+                  { href: "https://linkedin.com/in/prince-choubey-9a6621290", text: "LinkedIn", icon: "💼" },
+                  { href: "https://github.com/PrinceOfCoding007", text: "GitHub", icon: "💻" }
+                ].map((link, index) => (
+                  <motion.a
+                    key={index}
+                    href={link.href}
+                    target={link.href.startsWith("http") ? "_blank" : undefined}
+                    rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="glass-panel px-4 py-2 rounded-full flex items-center gap-2 hover:bg-gradient-1/20"
+                    whileHover={{ scale: 1.05, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    variants={{
+                      hidden: { opacity: 0, y: 20 },
+                      show: { opacity: 1, y: 0 }
+                    }}
+                  >
+                    <span>{link.icon}</span>
+                    <span className="text-white">{link.text}</span>
+                  </motion.a>
+                ))}
+              </motion.div>
+            </motion.div>
           </motion.div>
         </div>
       </Section>
@@ -58,21 +136,39 @@ const App = () => {
           </h2>
           <div className="glass-panel p-8">
             <p className="text-lg text-gray-300 mb-8">
-              I'm a creative developer passionate about building immersive web experiences
-              using cutting-edge technologies. Specializing in 3D web development
-              and interactive animations.
+              Results-driven Data Engineer with expertise in designing and optimizing scalable ETL pipelines
+              across cloud platforms including Azure Synapse, Databricks, and Snowflake. Certified DP-900
+              Microsoft Azure Data Fundamentals with strong problem-solving skills demonstrated through
+              300+ solved LeetCode problems.
             </p>
-            <h3 className="text-2xl font-semibold mb-4">Tech Stack</h3>
+            <div className="mb-8">
+              <h3 className="text-2xl font-semibold mb-4 text-primary">Experience</h3>
+              <div className="mb-4">
+                <h4 className="text-xl font-medium text-secondary">3D Global IT Consultant – Data Engineer</h4>
+                <p className="text-gray-400">June 2024 – Present</p>
+                <ul className="list-disc list-inside text-gray-300 mt-2 space-y-2">
+                  <li>Designed and implemented ETL pipelines in Azure Databricks and ADF</li>
+                  <li>Built Python scripts for automated data ingestion and validation</li>
+                  <li>Created silver and gold layer transformations using PySpark</li>
+                  <li>Developed 40+ advanced SQL scripts and stored procedures</li>
+                </ul>
+              </div>
+            </div>
+            <h3 className="text-2xl font-semibold mb-4 text-primary">Technical Skills</h3>
             <div className="flex flex-wrap gap-4">
               {[
-                'React',
-                'Three.js',
-                'TypeScript',
-                'Tailwind CSS',
-                'Framer Motion',
-                'React Three Fiber',
-                'GLSL',
-                'WebGL',
+                'Python',
+                'PySpark',
+                'SQL',
+                'Azure Synapse',
+                'Databricks',
+                'Snowflake',
+                'Delta Lake',
+                'ETL Pipelines',
+                'Azure Data Factory',
+                'REST APIs',
+                'Git',
+                'Docker',
               ].map((tech) => (
                 <motion.span
                   key={tech}
@@ -95,12 +191,14 @@ const App = () => {
             Get in <span className="text-neon">Touch</span>
           </h2>
           <div className="glass-panel p-8">
-            <p className="text-lg text-gray-300 mb-8 text-center">
-              Have a project in mind? Let's create something amazing together.
-            </p>
+            <div className="text-lg text-gray-300 mb-8 text-center space-y-4">
+              <p>Looking for opportunities in Data Engineering and ETL Pipeline Development.</p>
+              <p>Certified DP-900 Microsoft Azure Data Fundamentals</p>
+              <p>300+ LeetCode problems solved</p>
+            </div>
             <motion.a
-              href="mailto:your.email@example.com"
-              className="block w-fit mx-auto px-8 py-3 bg-neon/20 hover:bg-neon/30 text-neon rounded-lg transition-colors text-lg font-medium"
+              href="mailto:princechoubey01@outlook.com"
+              className="block w-fit mx-auto px-8 py-3 bg-primary/20 hover:bg-primary/30 text-primary rounded-lg transition-colors text-lg font-medium"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
